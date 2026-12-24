@@ -1,0 +1,2690 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORȚA – exerciții pe grupe musculare</title><style>
+:root{--bg:#f6f4ef;--c:#fff;--t:#222;--m:#666;--a:#0f6e5c;--l:#ddd8cd}
+@media(prefers-color-scheme:dark){:root{--bg:#151716;--c:#1f2321;--t:#e8e6e1;--m:#a5a39d;--a:#4cc3a8;--l:#343a37}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--t)}
+main{max-width:860px;margin:auto;padding:16px}h1{margin:.2em 0;color:var(--a)}h3{margin:.2em 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}button,select{font:inherit;padding:8px 12px;border:1px solid var(--l);border-radius:8px;background:var(--c);color:var(--t)}
+button.on,#go{background:var(--a);color:var(--bg);border-color:var(--a)}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}label{display:block;font-size:14px;color:var(--m)}select{width:100%}
+small{color:var(--m)}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left;vertical-align:top}
+svg.an{width:120px;height:100px;flex:none;stroke:var(--a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}.row{display:flex;gap:10px;align-items:center;margin:4px 0;flex-wrap:wrap}input{font:inherit;width:100%;padding:8px;border:1px solid var(--l);border-radius:8px;background:var(--c);color:var(--t)}#tm{position:sticky;bottom:0;background:var(--c);border-top:1px solid var(--l);padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}@media print{nav,#tm,#form,#go,svg.an{display:none!important}}#run{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:16px;z-index:9}#run[hidden]{display:none}body.big{font-size:21px}@media print{body.doc #pat,body.doc #jout,body.doc .row,body.doc section>.grid{display:none!important}}#ob{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;padding:16px}#ob[hidden]{display:none}.big1{display:block;width:100%;font-size:28px;padding:22px;background:var(--a);color:var(--bg)}.opt{display:block;width:100%;margin:6px 0}body.simple .adv,body.simple nav .adv{display:none!important}section{display:none}section.on{display:block}</style></head><body><main>
+<h1>FORȚA</h1><small>Exerciții pe grupe musculare, combinate după profil. Informativ, nu înlocuiește medicul sau antrenorul. © Alexio</small>
+<nav></nav>
+<section id="azi"></section><section id="plan"><div class="card grid" id="form"></div><div class="card"><h3>Obiectivul meu și planul de 12 săptămâni</h3><div class="grid"><label>Obiectiv din viață<select id="life"></select></label><label>Început plan<input type="date" id="pstart"></label></div><p id="week"></p></div><div class="card"><h3>Antrenorul de azi</h3><div class="grid"><label>Somn<select id="tsl"><option>bun</option><option>slab</option></select></label><label>Energie<select id="ten"><option>bun</option><option>slab</option></select></label><label>Mă doare<select id="tpa"><option>nicăieri</option><option>genunchi</option><option>spate lombar</option><option>umăr</option></select></label><label>Timp<select id="tti"><option>normal</option><option>10 minute</option></select></label><label>Doar din șezut<select id="tse"><option>nu</option><option>da</option></select></label><label>Ziua ciclului (opțional)<input type="number" id="tcy" min="1" max="60"></label></div></div><div class="card"><h3>Antrenament în doi</h3><div class="grid"><label>Activ<select id="pair"><option>nu</option><option>da</option></select></label><label>Sex partener<select id="psex"></select></label><label>Vârsta<select id="page"></select></label><label>Etapa<select id="pst"></select></label><label>Experiență<select id="plvl"></select></label><label>Limitare<select id="plim"></select></label></div></div><button id="big">Text mare</button> <button id="go">Generează programul</button><div id="out"></div></section>
+<section id="ex"><div class="card grid"><label>Loc<select id="fl"><option value="">toate</option><option value="a">acasă (greutate corp / bandă / gantere)</option><option value="s">sală</option></select></label></div><div id="list"></div></section>
+<section id="jur"><div class="card grid"><label>Data<input type="date" id="jd"></label><label>Exercițiu<select id="je"></select></label><label>Serii<input type="number" id="js" min="1" value="2"></label><label>Repetări (sau secunde)<input type="number" id="jr" min="1" value="10"></label><label>Greutate (kg)<input type="number" id="jk" min="0" step="0.5" value="0"></label><label>Efort 1–10<input type="number" id="jf" min="1" max="10" value="7"></label></div><div class="row"><button id="ja">Adaugă</button><button id="jx">Exportă copie</button><button id="ji">Importă</button><button onclick="print()">Tipărește</button><input type="file" id="jfile" accept=".json" hidden></div><div class="row"><button id="doc">Fișă pentru medic</button></div><div id="pat"></div><div id="sheet"></div><div id="jout"></div></section><section id="map"></section><section id="tst"><div class="card grid"><label>Ridicări de pe scaun în 30 s<input type="number" id="t1" min="0"></label><label>Stat într-un picior (secunde)<input type="number" id="t2" min="0"></label><label>Flotări la perete în 30 s<input type="number" id="t3" min="0"></label></div><p><small>Aceleași condiții de fiecare dată, o dată pe lună, cu un sprijin aproape.</small></p><button id="tsave">Salvează testul</button><div id="tout"></div></section><section id="more">
+<div class="card"><h3>Gustări de mișcare (2–3 minute)</h3><div id="snacks"></div></div>
+<div class="card"><h3>Recuperare azi</h3><div id="rec"></div><small id="recw"></small></div>
+<div class="card"><h3>Reamintiri în calendar</h3><div class="row" id="rdays"></div><div class="grid"><label>Ora<input type="time" id="rtime" value="18:00"></label></div><button id="ics">Creează fișierul de calendar</button></div>
+<div class="card"><h3>Mutare pe alt dispozitiv</h3><button id="qmk">Arată cod QR și text</button> <button id="qsc">Scanează</button><div id="qr" style="background:#fff;color:#000;text-align:center"></div><textarea id="code" rows="3" style="width:100%" placeholder="Lipește aici codul primit"></textarea><button id="qin">Importă codul</button><video id="qv" playsinline muted hidden style="width:100%"></video></div>
+<div class="card"><h3>Program de la kinetoterapeut</h3><p><small>Kinetoterapeutul generează și ajustează un program în fila „Programul meu”, îl exportă, iar tu îl imporți.</small></p><button id="kx">Exportă programul curent</button> <button id="ki">Importă un program</button><input type="file" id="kf" accept=".json" hidden></div>
+<div class="card"><h3>Oglinda cu camera (experimental)</h3><p><small>Numără mișcările ample, în sus și în jos, din diferența dintre cadre. Nu recunoaște postura și nu verifică tehnica. Imaginea nu părăsește dispozitivul. Telefonul stă fix, fundal liniștit.</small></p><button id="cam">Pornește camera</button> <button id="camx">Oprește</button><video id="cv" playsinline muted style="width:100%;max-width:360px;display:block;transform:scaleX(-1)"></video><p id="cc" style="font-size:32px" aria-live="polite"></p></div>
+</section><section id="comb"></section><section id="horm"></section><section id="sig"></section>
+</main><div id="ob" hidden></div><script>/* qrcode-generator, (c) Kazuhiko Arase, licența MIT */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script><div id="run" hidden><div class="card" style="max-width:520px;margin:auto;text-align:center"><h3 id="rt"></h3><div id="ra"></div><p id="rc" style="font-size:48px;margin:8px" aria-live="assertive"></p><label style="display:inline">Sunet <select id="snd" style="width:auto"><option value="v">voce</option><option value="t">tonuri</option><option value="vt">voce și tonuri</option></select></label><br><button id="rp">Pauză</button> <button id="rn">Următorul</button> <button id="rq">Stop</button><p><button id="rv">Activează comenzi vocale</button><br><small>„pauză”, „continuă”, „următorul”, „stop”. În unele browsere sunetul ajunge la un server.</small></p></div></div><div id="tm"><b id="tv">Pauză</b><button data-t="60">60 s</button><button data-t="90">90 s</button><button data-t="180">3 min</button><button data-t="0">Stop</button></div><script>
+const $=s=>document.querySelector(s);
+/* [nume, ușor/acasă, mediu/acasă, sală, indicație] */
+const G={
+genunchi:["Coapse față (cvadriceps)","Ridicare de pe scaun","Genuflexiune cu gantera la piept (goblet)","Presă de picioare","Genunchii urmează direcția vârfurilor."],
+sold:["Fesieri și coapse spate","Pod pentru fesieri","Îndreptări românești cu gantere","Hip thrust / îndreptări cu bara","Mișcarea pornește din șold, spatele neutru."],
+piept:["Piept și triceps","Flotări la perete","Flotări înclinate sau pe sol","Împins din culcat","Coatele la aproximativ 45° față de trunchi."],
+spate:["Spate și biceps","Ramat cu banda","Ramat cu gantera, sprijinit","Tracțiuni la helcometru / ramat la cablu","Trage cu coatele, umerii departe de urechi."],
+umeri:["Umeri","Ridicări laterale fără greutate sau cu sticle","Presă de umeri cu gantere, din șezut","Presă de umeri la aparat","Fără durere; oprește-te unde e confortabil."],
+core:["Trunchi (core)","Dead bug","Plank lateral pe genunchi sau complet","Pallof press la cablu","Respiră; nu ține aerul."],
+gambe:["Gambe și gleznă","Ridicări pe vârfuri cu sprijin","Ridicări pe vârfuri pe un picior","Gambe la aparat","Coborâre lentă."],
+pelvin:["Planșeu pelvin","Contracții scurte și relaxare completă","Contracții ținute 6–8 s, apoi relaxare","Integrat în respirație la ridicări","Util femeilor și bărbaților; relaxarea contează la fel."],
+echilibru:["Echilibru","Stat într-un picior lângă perete","Mers călcâi–vârf","Pas pe step cu control","Ține un sprijin la îndemână."],
+impact:["Impact pentru os","Lovire fermă a solului cu călcâiul","Sărituri mici pe loc","Sărituri de pe step mic","Numai fără fracturi, osteoporoză severă, incontinență sau dureri; cere aviz."]};
+const F=[["sex","Sex biologic",["femeie","bărbat","prefer să nu spun"]],
+["age","Vârsta",["18–29","30–39","40–49","50–59","60–69","70+"]],
+["st","Etapa hormonală (femei)",["premenopauză","perimenopauză","menopauză / postmenopauză","sarcină / postpartum","nu știu"]],
+["lvl","Experiență",["începător","intermediar","avansat"]],
+["days","Zile pe săptămână",["2","3","4"]],
+["goal","Obiectiv",["sănătate generală","forță","masă musculară","os și echilibru"]],
+["loc","Unde",["acasă","sală"]],
+["lim","Limitare principală",["niciuna","genunchi","spate lombar","umăr","osteoporoză","incontinență / diastază","tensiune / inimă"]]];
+$("#form").innerHTML=F.map(([i,n,o])=>`<label>${n}<select id="${i}">${o.map(x=>`<option>${x}</option>`).join("")}</select></label>`).join("");
+const SPLIT={2:[["Corp întreg A","genunchi piept spate core pelvin"],["Corp întreg B","sold umeri spate gambe echilibru"]],
+3:[["Corp întreg A","genunchi piept spate core"],["Corp întreg B","sold umeri spate pelvin echilibru"],["Corp întreg C","genunchi sold piept spate gambe"]],
+4:[["Picioare A","genunchi sold gambe core"],["Trunchi superior A","piept spate umeri pelvin"],["Picioare B","sold genunchi echilibru core"],["Trunchi superior B","spate piept umeri"]]};
+const SEAT={genunchi:"Extensia genunchiului din șezut",sold:"Strângerea fesierilor din șezut",piept:"Împins cu banda din șezut",spate:"Ramat cu banda din șezut",umeri:"Ridicări laterale din șezut",core:"Marș din șezut, trunchi drept",gambe:"Ridicări de călcâie din șezut",pelvin:"Contracții de planșeu pelvin din șezut",echilibru:"Transfer de greutate din șezut",impact:"Bătăi ferme din călcâie, din șezut"};
+const DAY=864e5;let PLAN=null;
+const nameOf=it=>it.k?G[it.g][it.k]:SEAT[it.g];
+const groupOf=n=>Object.keys(G).find(g=>SEAT[g]==n||G[g].slice(1,4).includes(n));
+function advice(name,unit){const h=J.filter(r=>r.e==name).sort((a,b)=>a.d.localeCompare(b.d));if(!h.length)return"Prima dată: începe ușor.";
+const r=h[h.length-1],gap=Math.floor((Date.now()-new Date(r.d))/DAY),kg=v=>Math.round(v*2)/2;
+if(gap>21)return`Pauză de ${gap} zile: reia cu ${r.k?kg(r.k*.85)+" kg":Math.max(1,Math.round(r.r*.8))+" "+unit}.`;
+if(r.f>=9)return`Data trecută a fost greu: ${r.k?kg(r.k*.9)+" kg":Math.max(1,r.r-2)+" "+unit}.`;
+if(r.f<=7&&r.r>=12)return r.k?`Încearcă ${r.k+Math.max(.5,kg(r.k*.05))} kg × 8.`:"Treci la varianta mai grea sau încetinește coborârea.";
+return`Ca data trecută${r.k?" ("+r.k+" kg)":""}, plus 1 repetare: ${r.r+1}.`}
+function build(v,t){
+const old=["60–69","70+"].includes(v.age),mid=["40–49","50–59"].includes(v.age),fem=v.sex=="femeie";
+if(fem&&v.st=="sarcină / postpartum")return null;
+let sets=v.lvl=="începător"?2:3,reps="8–12",rir="lasă 2–3 repetări în rezervă",notes=[];
+if(v.goal=="forță"){reps=v.lvl=="începător"?"8–10":"4–6";rir="greutate mare, tehnică bună, 2 repetări în rezervă"}
+if(v.goal=="masă musculară"){reps="8–15";rir="1–2 repetări în rezervă; țintește ~10 serii/grupă/săptămână"}
+if(mid||old)notes.push("Încălzire 8–10 minute și progresie mică.");
+if(old)notes.push("Echilibru la fiecare ședință; ridică mai repede în seriile ușoare și coboară lent.");
+if(fem&&/^(peri|menopauz)/.test(v.st))notes.push("Adaptează volumul după somn și simptome, nu după un calendar hormonal.");
+if(v.sex=="bărbat"&&(mid||old))notes.push("Oboseală sau libido scăzut persistente: analize la medic, nu suplimente luate singur.");
+const low=[t.sleep,t.energy].filter(x=>x=="slab").length;
+if(low){sets=Math.max(1,sets-low);rir="azi efort moderat, 3–4 repetări în rezervă";notes.push("Antrenorul de azi: volum redus după somn și energie.")}
+const W=week();if(W&&[4,8].includes(W)){sets=Math.max(1,sets-1);notes.push("Săptămână mai ușoară din planul de 12 săptămâni.")}else if(W>=9&&W<=11&&!low){sets=Math.min(4,sets+1);notes.push("Etapa de consolidare: o serie în plus, numai dacă te recuperezi bine.")}
+if(t.short){sets=Math.min(sets,2);notes.push("Varianta de 10 minute: trei grupe.")}
+const L={genunchi:"Genunchi: amplitudine fără durere.","spate lombar":"Spate: fără îndreptări grele la început.","umăr":"Umăr: fără ridicări deasupra capului dacă doare.",osteoporoză:"Osteoporoză: evită flexia și răsucirea forțată a coloanei; program supravegheat la început.","incontinență / diastază":"Fără sărituri; consultă un kinetoterapeut de planșeu pelvin.","tensiune / inimă":"Cere aviz medical; nu ține respirația, fără efort maximal."};
+if(L[v.lim])notes.push(L[v.lim]);
+if(v.lim=="tensiune / inimă"){reps="10–15";rir="efort moderat, 3 repetări în rezervă"}
+if(t.pain!="nicăieri")notes.push("Azi ocolim zona dureroasă. Durere ascuțită sau care persistă: oprește-te și cere sfat medical.");
+const impact=(v.goal=="os și echilibru"||/^menopauz/.test(v.st))&&v.lim=="niciuna"&&!low&&t.pain=="nicăieri"&&!t.seat;
+const k=v.loc=="sală"?3:(v.lvl=="începător"?1:2);
+const HURT={genunchi:["genunchi","gambe","impact"],"spate lombar":["sold","core","impact"],"umăr":["umeri","piept"]};
+const days=SPLIT[v.days].map(([n,g],i)=>{let a=g.split(" ");
+if(v.lim=="umăr")a=a.filter(x=>x!="umeri");
+a=a.filter(x=>!(HURT[t.pain]||[]).includes(x));
+if(old&&!a.includes("echilibru"))a.push("echilibru");
+if(impact&&i<2)a.unshift("impact");
+const want=LIFE[$("#life").value]||[];const banned=x=>(HURT[t.pain]||[]).includes(x)||(v.lim=="umăr"&&x=="umeri");if(want[i%2]&&!a.includes(want[i%2])&&!banned(want[i%2]))a.push(want[i%2]);a.sort((x,y)=>want.includes(y)-want.includes(x));
+if(t.short)a=a.slice(0,3);
+return{n,items:a.map(x=>({g:x,k:t.seat?0:(v.lim=="spate lombar"&&x=="sold")?1:k,sets:x=="impact"||x=="echilibru"?Math.min(sets,3):x=="pelvin"?2:sets,reps:x=="impact"?"10":x=="echilibru"?"20–30":x=="pelvin"?"8–10":reps,unit:x=="echilibru"?"secunde":"repetări"}))}});
+return{days,notes,rir}}
+const vals=()=>Object.fromEntries(F.map(([i])=>[i,$("#"+i).value]));
+const today=()=>({sleep:$("#tsl").value,energy:$("#ten").value,pain:$("#tpa").value,short:$("#tti").value!="normal",seat:$("#tse").value=="da"});
+function plan(){const v=vals();PLAN=build(v,today());
+if(PLAN&&$("#pair").value=="da"){const b=build({...v,sex:$("#psex").value,age:$("#page").value,lvl:$("#plvl").value,st:$("#pst").value,lim:$("#plim").value},{sleep:"bun",energy:"bun",pain:"nicăieri",short:today().short,seat:false});PLAN.partner=b;PLAN.blocked=!b}
+draw()}
+function draw(){const P2=PLAN&&PLAN.partner;
+if(!PLAN){$("#out").innerHTML='<div class="card"><b>Sarcină / postpartum:</b> cere întâi avizul medicului sau al kinetoterapeutului. Aplicația nu generează automat un program.</div>';return}
+$("#out").innerHTML=`<div class="card"><b>Efort:</b> ${PLAN.rir}.<ul>${PLAN.notes.map(n=>`<li>${n}</li>`).join("")}</ul>${WHY}${PLAN.blocked?"<b>Partener în sarcină / postpartum: este necesar avizul medical, fără program automat.</b>":""}</div>`+PLAN.days.map((d,i)=>`<div class="card"><h3>Ziua ${i+1}: ${d.n}</h3><button data-start="${i}">▶ Ghidează-mă</button>${d.items.map((it,j)=>{const p=P2&&P2.days[i]&&P2.days[i].items.find(q=>q.g==it.g);return `<div class="row">${an(it.g,it.k)}<div style="flex:1;min-width:200px"><b>${G[it.g][0]}</b>: ${nameOf(it)} — ${it.sets} × ${it.reps} ${it.unit}<br><small>${G[it.g][4]} ${OOPS[it.g]} ${advice(nameOf(it),it.unit)}</small>${p?`<br><small>Partener: ${nameOf(p)} — ${p.sets} × ${p.reps}</small>`:""}<br><button data-a="sw" data-d="${i}" data-j="${j}">Nu am aparat / altă variantă</button> <button data-a="hurt" data-d="${i}" data-j="${j}">Mă doare</button></div></div>`}).join("")}</div>`).join("")}
+$("#out").onclick=e=>{const b=e.target.dataset;if(b.start!=null)return start(+b.start);if(!b.a)return;const d=PLAN.days[+b.d],it=d.items[+b.j];
+if(b.a=="sw")it.k=(it.k+1)%4;else{d.items.splice(+b.j,1);alert("Am scos exercițiul de azi. Durere ascuțită sau persistentă: oprește ședința și cere sfat medical.")}draw()};
+$("#go").onclick=plan;
+function list(){const f=$("#fl").value;$("#list").innerHTML=Object.values(G).map(g=>`<div class="card"><h3>${g[0]}</h3>${(f=="a"?[1,2]:f=="s"?[3]:[1,2,3]).map(k=>`<div class="row">${an(Object.keys(G).find(q=>G[q]===g),k)}<div>${["Acasă, ușor","Acasă, mediu","Sală"][k-1]}: ${g[k]}</div></div>`).join("")}<small>${g[4]}</small></div>`).join("")}
+$("#fl").onchange=list;list();
+const T=(h,r)=>`<div class="card"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+$("#comb").innerHTML=T(["Combinație","Când"],[["Corp întreg, 2–3 zile","Începători, program încărcat, majoritatea oamenilor"],["Sus / jos, 4 zile","Intermediari care vor mai mult volum"],["Împins / tras / picioare","3 zile (o dată pe săptămână fiecare) sau 6 zile (de două ori)"],["Superserii antagoniste: piept+spate, cvadriceps+coapse spate","Când timpul e scurt"],["Forță + cardio","Zile separate, sau forța prima dacă sunt în aceeași zi"]])+"<div class='card'>Ordinea în ședință: încălzire → impact/putere → exerciții mari → exerciții mici → core și pelvin. Fiecare grupă mare de cel puțin 2 ori pe săptămână, cu circa 48 h până la următoarea ședință grea pentru ea.</div>";
+$("#horm").innerHTML=T(["Etapă","Ce se schimbă","Accent"],[["Femei, premenopauză","Variație individuală pe parcursul ciclului","Construiește forță și masă osoasă"],["Perimenopauză","Hormoni fluctuanți; somn și recuperare variabile","Forță de 2+ ori/săptămână, autoreglare după stare"],["Menopauză","Estrogen scăzut: pierdere mai rapidă de mușchi și os","Forță progresivă, impact dacă e sigur, echilibru"],["Bărbați 40–45+","Testosteron în scădere treptată, foarte variabil","Forță, picioare, mobilitate, controale medicale"],["60+ (oricine)","Risc de sarcopenie și căderi","Forță, putere, echilibru"]])+"<div class='card'>Sexul și vârsta orientează, dar nu decid. Programul se potrivește după nivel, sănătate, recuperare și preferințe. Terapia hormonală se discută doar cu medicul.</div>";
+$("#sig").innerHTML="<div class='card'><b>Oprește-te și cere ajutor</b> (112) la durere în piept, leșin, lipsă de aer neobișnuită sau slăbiciune bruscă pe o parte.<br><br>Cere aviz medical înainte dacă ai boală de inimă, tensiune necontrolată, osteoporoză, operație recentă sau sarcină. Sângerare după menopauză: mergi la medic.<br><br>Durere ascuțită sau articulară care persistă: oprește exercițiul.</div>";
+const N=[["azi","Azi"],["plan","Programul meu"],["ex","Exerciții"],["jur","Jurnal"],["map","Harta corpului"],["tst","Teste"],["more","Mai mult"],["comb","Combinații"],["horm","Vârstă și hormoni"],["sig","Siguranță"]];
+function show(i){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==i));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.i==i))}
+$("nav").innerHTML=N.map(([i,n])=>`<button data-i="${i}">${n}</button>`).join("");$("nav").onclick=e=>e.target.dataset.i&&show(e.target.dataset.i);show("plan");
+
+/* cadre: cap, umăr, șold, genunchi, picior, cot, mână, [genunchi2, picior2] ; A | B */
+const P=(a,b)=>[a,b].map(t=>t.split(" ").map(p=>p.split(",").map(Number)));
+const stand="60,18 60,30 60,55 60,73 60,92 62,43 64,55", lie="20,84 32,86 58,86 76,68 90,90 45,90 58,90", bridge="20,84 32,86 56,68 76,62 90,90 45,90 58,90";
+const A={
+genunchi:[P("48,30 45,42 42,66 66,66 66,92 58,52 70,54",stand),P("66,38 58,48 42,70 68,70 62,92 66,62 68,50",stand),P("26,50 32,60 40,82 58,62 74,66 40,74 46,82","26,50 32,60 40,82 62,72 88,62 40,74 46,82")],
+sold:[P(lie,bridge),P(stand,"92,40 80,44 48,55 58,73 60,92 80,58 80,70"),P("22,48 30,56 56,82 76,64 80,92 42,66 56,80","22,56 32,60 56,60 78,62 80,92 44,62 56,60")],
+piept:[P("46,20 44,32 36,58 30,75 24,92 56,40 70,34","62,24 58,36 44,60 35,76 24,92 52,50 70,34"),P("96,42 86,48 62,64 46,74 26,90 88,62 88,76","98,58 88,62 62,73 46,80 26,90 74,66 88,76"),P("22,64 34,66 60,66 76,72 80,92 44,72 36,58","22,64 34,66 60,66 76,72 80,92 34,50 36,34")],
+spate:[P("52,20 50,32 50,56 52,74 50,92 66,38 82,40","48,20 46,32 50,56 52,74 50,92 34,44 52,44"),P("88,38 76,44 48,56 58,74 56,92 76,60 76,76","88,38 76,44 48,56 58,74 56,92 62,40 72,56"),P("52,34 50,46 48,72 72,72 74,92 58,30 66,14","48,34 46,46 48,72 72,72 74,92 36,56 52,44")],
+umeri:[P(stand,"60,18 60,30 60,55 60,73 60,92 76,31 92,32"),P("55,28 55,40 55,66 76,66 76,92 68,48 66,34","55,28 55,40 55,66 76,66 76,92 60,24 62,8"),P("42,30 44,42 48,68 72,68 74,92 58,48 56,36","42,30 44,42 48,68 72,68 74,92 52,28 58,12")],
+core:[P("20,84 32,86 62,86 62,62 82,62 32,68 32,50","20,84 32,86 62,86 80,72 100,80 22,72 8,76 62,62 82,62"),P("30,68 36,74 60,88 76,90 92,90 36,90 48,90","32,56 38,62 62,70 78,82 94,90 38,90 50,90"),P("54,22 54,34 54,58 56,76 54,92 60,48 62,42","54,22 54,34 54,58 56,76 54,92 68,40 86,38")],
+gambe:[P(stand,"60,10 60,22 60,47 60,66 62,86 62,35 70,45"),P("60,18 60,30 60,55 60,73 60,92 62,43 70,50 72,68 56,72","60,10 60,22 60,47 60,66 62,86 62,35 70,45 72,60 56,64"),P("50,28 50,40 50,68 74,68 74,92 58,56 70,66","50,28 50,40 50,68 74,62 76,84 58,56 70,62")],
+pelvin:[P(lie,lie),P("56,28 54,40 52,70 76,72 76,92 60,56 70,66","56,24 54,36 52,70 76,72 76,92 60,52 70,66"),P(stand,"60,16 60,28 60,55 60,73 60,92 62,41 64,53")],
+echilibru:[P(stand,"60,18 60,30 60,55 76,62 64,74 72,40 86,42"),P("52,18 52,30 52,55 62,73 70,92 56,43 58,55 46,74 34,92","62,18 62,30 62,55 66,73 70,92 66,43 68,55 76,74 82,92"),P("40,20 40,32 40,56 56,66 62,80 44,44 48,56 40,74 38,92","62,6 62,18 62,42 62,61 62,80 66,30 68,42 74,56 66,68")],
+impact:[P("60,18 60,30 60,55 60,73 60,92 62,43 64,55","60,14 60,26 60,51 60,69 60,87 62,39 64,51"),P("56,28 56,40 54,64 66,76 60,92 66,50 74,56","60,6 60,18 60,43 62,61 60,80 68,26 72,14"),P("44,14 44,26 44,50 46,65 44,80 48,39 50,51","70,28 70,40 66,64 78,76 72,92 80,50 88,56")]};
+function frame(p){const[h,s,o,k,f,e,m,k2,f2]=p,l=q=>`<polyline points="${q.join(" ")}"/>`;return `<circle cx="${h[0]}" cy="${h[1]}" r="7"/>`+l([s,o,k,f])+l([s,e,m])+(k2?l([o,k2,f2]):"")}
+const o2=x=>`<g stroke-width="2" opacity=".55">${x}</g>`;
+function props(g,k,p){if(!k)return o2(`<path d="M42 66H64M42 40V95M64 66V95"/>`);const key=g+k,o=x=>`<g stroke-width="2" opacity=".55">${x}</g>`,chair=x=>`<path d="M${x-12} 62H${x+10}M${x-12} 38V95M${x+10} 62V95"/>`;let h="";
+if(["genunchi1","spate3","umeri2","umeri3","gambe3","pelvin2"].includes(key))h+=chair(key=="genunchi1"?44:key=="spate3"?52:54);
+if(key=="piept1")h+='<path d="M76 8V95"/>';
+if(key=="echilibru1")h+='<path d="M88 40V95M88 40h14"/>';
+if(key=="echilibru3"||key=="impact3")h+='<rect x="26" y="82" width="32" height="13"/>';
+if(["genunchi2","sold2","spate2","umeri2"].includes(key))h+=`<circle cx="${p[6][0]}" cy="${p[6][1]}" r="5" fill="currentColor"/>`;
+if(key=="piept3"||key=="sold3")h+=`<circle cx="${p[6][0]}" cy="${p[6][1]}" r="7"/>`;
+if(key=="spate1"||key=="core3")h+=`<path d="M${p[6][0]} ${p[6][1]}L116 ${p[6][1]}" stroke-dasharray="3 3"/>`;
+return o(h)}
+const OOPS={genunchi:"Greșeală frecventă: genunchii cad spre interior.",sold:"Greșeală frecventă: se arcuiește spatele în loc să lucreze șoldul.",piept:"Greșeală frecventă: coatele larg deschise și șoldul lăsat.",spate:"Greșeală frecventă: umerii ridicați spre urechi.",umeri:"Greșeală frecventă: balans din spate.",core:"Greșeală frecventă: ții respirația.",gambe:"Greșeală frecventă: săltat scurt și rapid.",pelvin:"Greșeală frecventă: se împinge în jos sau nu se mai relaxează.",echilibru:"Greșeală frecventă: privirea în podea, fără sprijin aproape.",impact:"Greșeală frecventă: aterizare pe genunchi întinși."};
+function an(g,k){return `<svg class="an" viewBox="0 0 120 100" data-g="${g}" data-k="${k}" role="img" aria-label="animație: ${k?G[g][k]:SEAT[g]}"></svg>`}
+const SB="55,28 55,40 55,66 76,66 76,92 60,54 68,64";
+const SA={genunchi:P(SB,"55,28 55,40 55,66 76,66 100,68 60,54 68,64"),sold:P(SB,"55,25 55,37 55,63 76,66 76,92 60,52 68,63"),piept:P("55,28 55,40 55,66 76,66 76,92 46,52 62,46",("55,28 55,40 55,66 76,66 76,92 72,44 90,44")),spate:P("55,28 55,40 55,66 76,66 76,92 72,44 90,44","55,28 55,40 55,66 76,66 76,92 38,52 58,52"),umeri:P("55,28 55,40 55,66 76,66 76,92 58,54 60,66","55,28 55,40 55,66 76,66 76,92 72,40 88,40"),core:P(SB,"55,28 55,40 55,66 74,52 76,76 60,54 68,64"),gambe:P(SB,"55,28 55,40 55,66 76,62 76,86 60,54 68,62"),pelvin:P(SB,"55,26 55,38 55,66 76,66 76,92 60,52 68,63"),echilibru:P(SB,"66,30 62,42 55,66 76,66 76,92 68,56 78,64"),impact:P("55,28 55,40 55,66 76,62 76,84 60,54 68,62",SB)};
+const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tick(t){document.querySelectorAll("svg.an").forEach(v=>{if(!v.getClientRects().length)return;const[a,b]=+v.dataset.k?A[v.dataset.g][v.dataset.k-1]:SA[v.dataset.g];let u=calm?1:(1-Math.cos(t/450))/2;
+const p=a.map((q,i)=>{const r=b[i]||q;return[q[0]+(r[0]-q[0])*u,q[1]+(r[1]-q[1])*u]});
+if(b.length>a.length)b.slice(a.length).forEach((r,i)=>{const q=a[3+i];p.push([q[0]+(r[0]-q[0])*u,q[1]+(r[1]-q[1])*u])});
+v.innerHTML='<line x1="4" y1="95" x2="116" y2="95" stroke-width="1" opacity=".4"/>'+props(v.dataset.g,+v.dataset.k,p)+frame(p)});requestAnimationFrame(tick)}
+/* jurnal */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert("Nu pot salva în acest browser. Folosește Exportă copie.")}}};
+let J=store.get("forta_j",[]);if(!Array.isArray(J))J=[];
+const esc=x=>String(x).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const clean=r=>r&&typeof r.e=="string"&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&[r.s,r.r,r.k,r.f].every(Number.isFinite);
+J=J.filter(clean);
+function journal(){const e=$("#je").value,h=J.filter(r=>r.e==e).sort((a,b)=>a.d.localeCompare(b.d));
+const val=r=>r.k>0?r.k:r.r,max=Math.max(1,...h.map(val));
+const bars=h.slice(-20).map((r,i)=>`<rect x="${i*20+3}" y="${80-val(r)/max*75}" width="14" height="${val(r)/max*75}" fill="var(--a)"><title>${r.d}: ${val(r)}</title></rect>`).join("");
+const week=new Set(J.filter(r=>(Date.now()-new Date(r.d))/864e5<7).map(r=>r.d)).size;
+let tip="";const t=h.slice(-2);if(t.length==2&&t.every(r=>r.f<=7&&r.r>=12))tip="Ultimele două ședințe au fost confortabile: poți crește puțin greutatea sau dificultatea.";else if(t.length&&t[t.length-1].f>=9)tip="Efort foarte mare data trecută: păstrează sau redu greutatea.";
+$("#jout").innerHTML=`<div class="card">Zile de antrenament în ultimele 7 zile: <b>${week}</b>. ${tip}${h.length?`<div><small>Progres (${h.some(r=>r.k>0)?"kg":"repetări / secunde"}), ultimele 20</small><br><svg viewBox="0 0 400 82" width="100%">${bars}</svg></div>`:""}</div><div class="card"><table><tr><th>Data</th><th>Exercițiu</th><th>Serii × rep.</th><th>kg</th><th>Efort</th><th></th></tr>${J.map((r,i)=>[r,i]).sort((a,b)=>b[0].d.localeCompare(a[0].d)).slice(0,100).map(([r,i])=>`<tr><td>${r.d}</td><td>${esc(r.e)}</td><td>${r.s} × ${r.r}</td><td>${r.k}</td><td>${r.f}</td><td><button data-del="${i}" aria-label="șterge">×</button></td></tr>`).join("")}</table></div>`}
+$("#je").innerHTML=Object.values(G).flatMap(g=>g.slice(1,4).map(n=>`<option>${n}</option>`)).join("");$("#je").value=G.genunchi[1];
+const now=new Date();$("#jd").value=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("#je").onchange=journal;
+$("#ja").onclick=()=>{const r={d:$("#jd").value,e:$("#je").value,s:+$("#js").value,r:+$("#jr").value,k:+$("#jk").value,f:+$("#jf").value,sl:$("#tsl").value,en:$("#ten").value};if(+$("#tcy").value)r.c=+$("#tcy").value;if(!clean(r)||r.s<1||r.r<1)return alert("Completează data, seriile și repetările.");J.push(r);store.set("forta_j",J);journal()};
+$("#jout").onclick=e=>{const i=e.target.dataset&&e.target.dataset.del;if(i!=null&&confirm("Ștergi înregistrarea?")){J.splice(+i,1);store.set("forta_j",J);journal()}};
+$("#jx").onclick=()=>save("forta-jurnal.json","application/json",JSON.stringify(J));
+$("#ji").onclick=()=>$("#jfile").click();
+$("#jfile").onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text()).filter(clean),seen=new Set(J.map(r=>JSON.stringify(r)));J=J.concat(n.filter(r=>!seen.has(JSON.stringify(r))));store.set("forta_j",J);journal()}catch(x){alert("Fișier nevalid.")}e.target.value=""};
+journal();
+/* profil salvat (fără starea zilei) */
+const saved=store.get("forta_p",{});F.forEach(([i,n,o])=>{if(i!="now"&&o.includes(saved[i]))$("#"+i).value=saved[i]});
+$("#form").onchange=()=>store.set("forta_p",Object.fromEntries(F.map(([i])=>[i,$("#"+i).value])));
+/* cronometru */
+let iv;$("#tm").onclick=e=>{const s=e.target.dataset.t;if(s==null)return;clearInterval(iv);if(s=="0"){$("#tv").textContent="Pauză";return}const end=Date.now()+s*1000;const up=()=>{const l=Math.max(0,Math.round((end-Date.now())/1000));$("#tv").textContent=l?l+" s":"Gata, următoarea serie!";if(!l){clearInterval(iv);navigator.vibrate&&navigator.vibrate(400)}};up();iv=setInterval(up,250)};
+
+F.filter(f=>["sex","age","st","lvl","lim"].includes(f[0])).forEach(([i,n,o])=>$("#p"+i).innerHTML=o.map(x=>`<option>${x}</option>`).join(""));
+$("#je").innerHTML+=Object.values(SEAT).map(n=>`<option>${n}</option>`).join("");
+$("#big").onclick=()=>store.set("forta_big",document.body.classList.toggle("big"));if(store.get("forta_big",false))document.body.classList.add("big");
+/* harta corpului */
+function bodyMap(){const c={};J.filter(r=>(Date.now()-new Date(r.d))<7*DAY).forEach(r=>{const g=groupOf(r.e);if(g)c[g]=(c[g]||0)+r.s});
+const Z={umeri:[[52,48,22,16],[126,48,22,16]],piept:[[76,52,48,30]],spate:[[58,66,16,40],[126,66,16,40]],core:[[78,84,44,46]],pelvin:[[88,132,24,14]],sold:[[72,132,15,30],[113,132,15,30]],genunchi:[[76,164,22,54],[102,164,22,54]],gambe:[[78,224,18,52],[104,224,18,52]]};
+const op=g=>Math.min(1,.12+(c[g]||0)/10);
+$("#map").innerHTML=`<div class="card" style="text-align:center"><svg viewBox="0 0 200 285" width="220" role="img" aria-label="grupe lucrate în ultimele 7 zile"><circle cx="100" cy="24" r="18" fill="var(--l)"/>${Object.entries(Z).map(([g,a])=>a.map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="var(--a)" fill-opacity="${op(g)}" stroke="var(--a)"><title>${G[g][0]}: ${c[g]||0} serii</title></rect>`).join("")).join("")}</svg></div>`+`<div class="card"><table><tr><th>Grupă</th><th>Serii în 7 zile</th></tr>${Object.keys(G).map(g=>`<tr><td>${G[g][0]}</td><td>${c[g]||"— neglijată"}</td></tr>`).join("")}</table></div>`}
+/* teste */
+let TS=store.get("forta_t",[]);if(!Array.isArray(TS))TS=[];
+function tests(){$("#tout").innerHTML=TS.length?`<div class="card"><table><tr><th>Data</th><th>Scaun</th><th>Picior (s)</th><th>Perete</th></tr>${TS.map(r=>`<tr><td>${esc(r.d)}</td><td>${+r.a}</td><td>${+r.b}</td><td>${+r.c}</td></tr>`).join("")}</table></div>`:""}
+const iso=()=>{const n=new Date();return new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+$("#tsave").onclick=()=>{if(![1,2,3].every(i=>$("#t"+i).value!==""))return alert("Completează toate cele trei teste.");TS.push({d:iso(),a:+$("#t1").value,b:+$("#t2").value,c:+$("#t3").value});store.set("forta_t",TS);tests()};
+/* tipare */
+function patterns(){const line=(t,key)=>{const a=J.filter(r=>r[key]=="bun"),b=J.filter(r=>r[key]=="slab"),m=x=>(x.reduce((s,r)=>s+r.f,0)/x.length).toFixed(1);return a.length<5||b.length<5?`${t}: mai sunt necesare date (minimum 5 înregistrări din fiecare fel).`:`${t}: efort mediu ${m(a)} în zilele bune și ${m(b)} în cele slabe.`};
+const cy=J.filter(r=>r.c),ph=[[1,7],[8,14],[15,21],[22,60]].map(([x,y])=>{const a=cy.filter(r=>r.c>=x&&r.c<=y);return a.length>=5?`zilele ${x}–${y}: ${(a.reduce((s,r)=>s+r.f,0)/a.length).toFixed(1)}`:""}).filter(Boolean);
+$("#pat").innerHTML=`<div class="card"><h3>Tiparele tale</h3>${line("Somn","sl")}<br>${line("Energie","en")}${ph.length?"<br>Efort după ziua ciclului: "+ph.join("; "):""}<br><small>Sunt coincidențe din datele tale, nu cauze.</small></div>`}
+$("#doc").onclick=()=>{const since=Date.now()-90*DAY,h=J.filter(r=>new Date(r.d)>since),v=vals();
+$("#sheet").innerHTML=`<div class="card"><h3>Fișă de activitate, ultimele 90 de zile (${iso()})</h3>Profil: ${v.sex}, ${v.age}, limitare: ${v.lim}. Zile de antrenament: ${new Set(h.map(r=>r.d)).size}.<table><tr><th>Exercițiu</th><th>Ședințe</th><th>Ultima</th></tr>${[...new Set(h.map(r=>r.e))].map(e=>{const a=h.filter(r=>r.e==e).sort((x,y)=>x.d.localeCompare(y.d)),l=a[a.length-1];return`<tr><td>${esc(e)}</td><td>${a.length}</td><td>${l.d}: ${l.s}×${l.r}, ${l.k} kg, efort ${l.f}</td></tr>`}).join("")}</table><h3>Teste</h3>${TS.map(r=>`${esc(r.d)}: scaun ${+r.a}, picior ${+r.b} s, perete ${+r.c}`).join("<br>")||"niciunul"}<p>Dureri / observații: ______________________</p></div>`;document.body.classList.add("doc");print()};
+window.onafterprint=()=>document.body.classList.remove("doc");
+/* mod ghidat */
+let R=null,lock=null,rec=null;
+const say=x=>{if($("#snd").value!="t"&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang="ro-RO";speechSynthesis.speak(u)}};
+async function start(i){const items=PLAN.days[i].items;if(!items.length)return;R={items,i:0,set:1,phase:"ready",n:8,paused:false,done:[]};$("#run").hidden=false;try{lock=await navigator.wakeLock.request("screen")}catch(e){}announce();R.t=setInterval(step,1000)}
+function announce(){const it=R.items[R.i];$("#rt").textContent=`${nameOf(it)} · seria ${R.set} din ${it.sets}`;$("#ra").innerHTML=an(it.g,it.k);R.phase="ready";R.n=8;R.tick=0;say(`${nameOf(it)}. Seria ${R.set}. ${it.reps.replace("–"," până la ")} ${it.unit}. Pregătește-te.`)}
+function step(){if(!R||R.paused)return;const it=R.items[R.i],target=parseInt(it.reps);
+if(R.phase=="work"){if(it.unit=="secunde"){R.n--;$("#rc").textContent=R.n+" s";if(R.n<=0)endSet()}else if(++R.tick%3==0){R.n++;$("#rc").textContent=R.n+" / "+it.reps;say(String(R.n));if(R.n>=target)endSet()}return}
+R.n--;$("#rc").textContent=(R.phase=="rest"?"Pauză ":"")+R.n+" s";if(R.n<=0){if(R.phase=="rest")announce();else{R.phase="work";R.tick=0;R.n=it.unit=="secunde"?target:0;say("Începe")}}}
+function endSet(){const it=R.items[R.i];if(R.set<it.sets){R.set++;rest()}else{R.done.push(it);next()}}
+function rest(){const it=R.items[R.i];R.phase="rest";R.n=it.reps.startsWith("4")?150:60;$("#rt").textContent=`Urmează: ${nameOf(it)}, seria ${R.set}`;say("Pauză")}
+function next(){R.i++;R.set=1;if(R.i>=R.items.length)return finish(true);rest()}
+function finish(ask){if(!R)return;clearInterval(R.t);const d=R.done;R=null;$("#run").hidden=true;lock&&lock.release();lock=null;rec&&(rec.onend=null,rec.stop(),rec=null);window.speechSynthesis&&speechSynthesis.cancel();
+if(ask&&d.length)logForm(d)}
+function logForm(d){const last=n=>{const h=J.filter(r=>r.e==n);return h.length?h[h.length-1].k:0};$("#ob").hidden=false;
+$("#ob").innerHTML=`<div class="card" style="max-width:520px;margin:auto"><h3>Bravo! Ce ai făcut?</h3>${d.map((it,i)=>`<p><b>${nameOf(it)}</b> (${it.sets} serii)</p><div class="grid"><label>${it.unit}<input type="number" min="1" id="lr${i}" value="${parseInt(it.reps)}"></label><label>kg<input type="number" min="0" step="0.5" id="lk${i}" value="${last(nameOf(it))}"></label></div>`).join("")}<label>Cât de greu a fost, 1–10<input type="number" min="1" max="10" id="lf" value="7"></label><p><button id="lsave">Salvează în jurnal</button> <button id="lno">Nu salva</button></p></div>`;
+$("#lno").onclick=()=>$("#ob").hidden=true;
+$("#lsave").onclick=()=>{const f=+$("#lf").value,rows=d.map((it,i)=>{const r={d:iso(),e:nameOf(it),s:it.sets,r:+$("#lr"+i).value,k:+$("#lk"+i).value,f,sl:$("#tsl").value,en:$("#ten").value};if(+$("#tcy").value)r.c=+$("#tcy").value;return r});if(!(f>=1&&f<=10)||rows.some(r=>!(r.r>=1&&r.k>=0)))return alert("Verifică valorile.");J=J.concat(rows);store.set("forta_j",J);$("#ob").hidden=true;refresh();draw();home()}}
+$("#rp").onclick=()=>{R.paused=!R.paused;$("#rp").textContent=R.paused?"Continuă":"Pauză"};
+$("#rn").onclick=()=>next();$("#rq").onclick=()=>finish(true);
+$("#rv").onclick=()=>{const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert("Browserul nu are recunoaștere vocală.");if(rec)return;rec=new S();rec.lang="ro-RO";rec.continuous=true;rec.onresult=e=>{if(!R)return;const t=e.results[e.results.length-1][0].transcript.toLowerCase();if(/stop/.test(t))finish(true);else if(/următor|urmator/.test(t))next();else if(/continu/.test(t)){R.paused=false;$("#rp").textContent="Pauză"}else if(/pauz/.test(t)){R.paused=true;$("#rp").textContent="Continuă"}};rec.onerror=()=>{};rec.onend=()=>{if(rec&&R)try{rec.start()}catch(e){}};rec.start();$("#rv").textContent="Ascult…"};
+function refresh(){journal();bodyMap();patterns();tests()}
+$("nav").addEventListener("click",refresh);$("#ja").addEventListener("click",refresh);refresh();
+
+const LIFE={"niciunul":[],"să urc 4 etaje":["genunchi","gambe"],"să car bagajul":["spate","core"],"să mă ridic ușor de pe jos":["sold","genunchi"],"să nu mă dezechilibrez":["echilibru","sold"],"să ridic ceva pe raftul de sus":["umeri","core"]};
+$("#life").innerHTML=Object.keys(LIFE).map(x=>`<option>${x}</option>`).join("");
+function week(){const d=$("#pstart").value;if(!d)return 0;const n=Math.floor((new Date(iso())-new Date(d))/(7*DAY))+1;return n>0?n:0}
+function showWeek(){const w=week();$("#week").textContent=!w?"Alege data de început ca să activezi planul.":w>12?"Plan încheiat: fă testele și începe un ciclu nou.":`Săptămâna ${w} din 12: `+(w==12?"retestare (fila Teste)":[4,8].includes(w)?"mai ușoară":w<4?"tehnică și obișnuință":w<8?"construcție":"consolidare")}
+const g0=store.get("forta_g",{});if(g0.l in LIFE)$("#life").value=g0.l;if(g0.s)$("#pstart").value=g0.s;showWeek();
+$("#life").onchange=$("#pstart").onchange=()=>{store.set("forta_g",{l:$("#life").value,s:$("#pstart").value});showWeek()};
+let DL=null;if(window.claude&&claude.use)claude.use("downloads").then(x=>DL=x);
+function save(name,type,text){if(DL){DL.save({filename:name,data:text}).catch(()=>alert("Fișierul nu a putut fi salvat aici. Folosește FORTA.html deschis direct în browser."));return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+/* gustări */
+const SN=[["La birou","genunchi 10 × ridicare de pe scaun; gambe 15 ridicări pe vârfuri",["genunchi","gambe"]],["În bucătărie","piept 10 flotări la blat; echilibru 30 s pe fiecare picior",["piept","echilibru"]],["În pauză","sold 10 × pod sau strângeri de fesieri; pelvin 8 contracții",["sold","pelvin"]]];
+$("#snacks").innerHTML=SN.map((x,i)=>`<p><b>${x[0]}:</b> ${x[1]} <button data-s="${i}">Am făcut</button></p>`).join("");
+$("#snacks").onclick=e=>{const i=e.target.dataset.s;if(i==null)return;SN[i][2].forEach(g=>J.push({d:iso(),e:G[g][1],s:1,r:10,k:0,f:4}));store.set("forta_j",J);e.target.textContent="Notat ✓";refresh()};
+/* recuperare */
+let RC=store.get("forta_r",{});const RI=["somn suficient","proteine la mese","apă","moment de liniște"];
+function recov(){$("#rec").innerHTML=RI.map((n,i)=>`<label><input type="checkbox" style="width:auto" data-r="${i}" ${(RC[iso()]||[]).includes(i)?"checked":""}> ${n}</label>`).join("");const d=Object.keys(RC).filter(k=>Date.now()-new Date(k)<7*DAY);$("#recw").textContent=`Ultimele 7 zile: ${d.reduce((s,k)=>s+RC[k].length,0)} bife.`}
+$("#rec").onchange=()=>{RC[iso()]=[...document.querySelectorAll("[data-r]:checked")].map(x=>+x.dataset.r);store.set("forta_r",RC);recov()};recov();
+/* calendar */
+const WD=[["MO","Lu"],["TU","Ma"],["WE","Mi"],["TH","Jo"],["FR","Vi"],["SA","Sâ"],["SU","Du"]];
+$("#rdays").innerHTML=WD.map(d=>`<label><input type="checkbox" style="width:auto" value="${d[0]}"> ${d[1]}</label>`).join("");
+function ical(days,time){const n=new Date();for(let i=0;i<8;i++){if(days.includes(["SU","MO","TU","WE","TH","FR","SA"][n.getDay()]))break;n.setDate(n.getDate()+1)}const p=x=>String(x).padStart(2,"0"),d=`${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}`,st=d+"T"+time.replace(":","")+"00",stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,"");
+return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Alexio//FORTA//RO","BEGIN:VEVENT",`UID:${stamp}@forta`,`DTSTAMP:${stamp}`,`DTSTART:${st}`,"DURATION:PT30M",`RRULE:FREQ=WEEKLY;BYDAY=${days.join(",")}`,"SUMMARY:FORȚA: antrenament","DESCRIPTION:Dacă nu ai timp azi\\, ajung și 10 minute.","BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY","DESCRIPTION:FORȚA","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")}
+$("#ics").onclick=()=>{const d=[...document.querySelectorAll("#rdays input:checked")].map(x=>x.value);if(!d.length||!$("#rtime").value)return alert("Alege zilele și ora.");save("forta.ics","text/calendar",ical(d,$("#rtime").value))};
+/* mutare prin cod */
+const enc=o=>"FORTA1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/^FORTA1:/,"")))));
+$("#qmk").onclick=()=>{let n=20,c;do{c=enc({p:vals(),j:J.slice(-n)});n--}while(c.length>1800&&n>=0);$("#code").value=c;const q=qrcode(0,"L");q.addData(c);q.make();$("#qr").innerHTML=q.createSvgTag({cellSize:3,margin:12,scalable:true})+`<div>Profilul și ultimele ${n+1} înregistrări</div>`};
+function load(t){try{const o=dec(t),seen=new Set(J.map(r=>JSON.stringify(r)));const add=(o.j||[]).filter(clean).filter(r=>!seen.has(JSON.stringify(r)));J=J.concat(add);store.set("forta_j",J);F.forEach(([i,n,v])=>{if(o.p&&v.includes(o.p[i]))$("#"+i).value=o.p[i]});store.set("forta_p",vals());refresh();alert(`Importat: ${add.length} înregistrări și profilul.`)}catch(e){alert("Cod nevalid.")}}
+$("#qin").onclick=()=>load($("#code").value);
+let streams=[];const stopCam=()=>{streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];clearInterval(camT);$("#qv").hidden=true};let camT;
+async function open_(v,mode){stopCam();const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:mode}});streams.push(s);v.srcObject=s;await v.play()}
+$("#qsc").onclick=async()=>{if(!window.BarcodeDetector)return alert("Browserul nu poate scana. Folosește camera telefonului și lipește textul în casetă.");try{const v=$("#qv");v.hidden=false;await open_(v,"environment");const bd=new BarcodeDetector({formats:["qr_code"]});camT=setInterval(async()=>{const r=await bd.detect(v).catch(()=>[]);const h=r.find(x=>x.rawValue.startsWith("FORTA1:"));if(h){stopCam();load(h.rawValue)}},400)}catch(e){stopCam();alert("Camera nu este disponibilă.")}};
+/* program kinetoterapeut */
+$("#kx").onclick=()=>{if(!PLAN)return alert("Generează întâi un program.");save("forta-program.json","application/json",JSON.stringify({days:PLAN.days,notes:PLAN.notes,rir:PLAN.rir}))};
+function checkPlan(o){const ok=Array.isArray(o.days)&&o.days.length&&o.days.every(d=>Array.isArray(d.items)&&d.items.every(i=>G[i.g]&&[0,1,2,3].includes(i.k)&&Number.isInteger(i.sets)&&i.sets>0&&i.sets<=6&&/^\d{1,2}(–\d{1,2})?$/.test(i.reps)&&["repetări","secunde"].includes(i.unit)));if(!ok)throw 0;
+return{days:o.days.map(d=>({n:esc(d.n),items:d.items.map(({g,k,sets,reps,unit})=>({g,k,sets,reps,unit}))})),notes:(o.notes||[]).map(esc),rir:esc(o.rir||"")}}
+$("#ki").onclick=()=>$("#kf").click();
+$("#kf").onchange=async e=>{try{PLAN=checkPlan(JSON.parse(await e.target.files[0].text()));PLAN.notes.unshift("Program importat.");draw();show("plan")}catch(x){alert("Program nevalid.")}e.target.value=""};
+/* tonuri */
+let ac;function beep(f){if($("#snd").value=="v")return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}catch(e){}}
+setInterval(()=>{if(R&&!R.paused){if(R.phase=="work")beep([660,440,330][R.tick%3]);else if(R.n<=3)beep(880)}},1000);
+/* oglinda */
+function counter(){let lo=0,hi=0,y=null,up=false,n=0,amps=[];return{push(v){y=y==null?v:y*.6+v*.4;if(!lo){lo=hi=y}if(!up){lo=Math.min(lo,y);if(y-lo>.08){up=true;hi=y}}else{hi=Math.max(hi,y);if(hi-y>.08){up=false;const a=hi-lo;n++;const avg=amps.length?amps.reduce((s,x)=>s+x,0)/amps.length:a;amps.push(a);lo=y;return{n,short:a<avg*.6}}}return null}}}
+$("#cam").onclick=async()=>{try{const v=$("#cv");await open_(v,"user");const c=document.createElement("canvas");c.width=80;c.height=60;const x=c.getContext("2d",{willReadFrequently:true}),C=counter();let prev;$("#cc").textContent="0";
+camT=setInterval(()=>{x.drawImage(v,0,0,80,60);const d=x.getImageData(0,0,80,60).data,cur=new Uint8Array(4800);let sy=0,m=0;for(let i=0;i<4800;i++){cur[i]=(d[i*4]+d[i*4+1]*2+d[i*4+2])>>2;if(prev&&Math.abs(cur[i]-prev[i])>22){sy+=i/80|0;m++}}prev=cur;if(m>60){const r=C.push(sy/m/60);if(r){$("#cc").textContent=r.n+(r.short?" · amplitudine mai mică":"");say(String(r.n));beep(660)}}},100)}catch(e){alert("Camera nu este disponibilă aici.")}};
+$("#camx").onclick=stopCam;$("nav").addEventListener("click",stopCam);
+/* limbi (parțial) */
+const TR={en:{},hu:{}};
+`Programul meu|My plan|Edzéstervem
+Exerciții|Exercises|Gyakorlatok
+Jurnal|Log|Napló
+Harta corpului|Body map|Testtérkép
+Teste|Tests|Tesztek
+Mai mult|More|Egyebek
+Combinații|Combinations|Kombinációk
+Vârstă și hormoni|Age and hormones|Kor és hormonok
+Siguranță|Safety|Biztonság
+Coapse față (cvadriceps)|Front thighs|Combfeszítők
+Fesieri și coapse spate|Glutes and hamstrings|Farizom és combhajlítók
+Piept și triceps|Chest and triceps|Mell és tricepsz
+Spate și biceps|Back and biceps|Hát és bicepsz
+Umeri|Shoulders|Vállak
+Trunchi (core)|Core|Törzs
+Gambe și gleznă|Calves and ankles|Vádli és boka
+Planșeu pelvin|Pelvic floor|Medencefenék
+Echilibru|Balance|Egyensúly
+Impact pentru os|Bone impact|Csonterősítő terhelés
+Generează programul|Create plan|Terv készítése
+Text mare|Large text|Nagy betűk
+▶ Ghidează-mă|▶ Guide me|▶ Vezess végig
+Mă doare|It hurts|Fáj
+Pauză|Pause|Szünet
+Următorul|Next|Következő
+Adaugă|Add|Hozzáadás
+Antrenorul de azi|Today's coach|Mai edző`.split("\n").forEach(l=>{const[r,e,h]=l.split("|");TR.en[r]=e;TR.hu[r]=h});
+`Ridicare de pe scaun|Sit-to-stand|Felállás székből
+Genuflexiune cu gantera la piept (goblet)|Goblet squat|Serleg guggolás
+Presă de picioare|Leg press|Lábtoló gép
+Pod pentru fesieri|Glute bridge|Csípőemelés
+Îndreptări românești cu gantere|Dumbbell Romanian deadlift|Román felhúzás kézisúlyzóval
+Hip thrust / îndreptări cu bara|Hip thrust / barbell deadlift|Csípőtolás / felhúzás rúddal
+Flotări la perete|Wall push-ups|Fali fekvőtámasz
+Flotări înclinate sau pe sol|Incline or floor push-ups|Döntött vagy talajon végzett fekvőtámasz
+Împins din culcat|Bench press|Fekvenyomás
+Ramat cu banda|Band row|Evezés gumiszalaggal
+Ramat cu gantera, sprijinit|Supported dumbbell row|Megtámasztott evezés kézisúlyzóval
+Tracțiuni la helcometru / ramat la cablu|Lat pulldown / cable row|Lehúzás / evezés csigán
+Ridicări laterale fără greutate sau cu sticle|Lateral raises, no weight or bottles|Oldalemelés súly nélkül vagy palackokkal
+Presă de umeri cu gantere, din șezut|Seated dumbbell shoulder press|Vállból nyomás ülve
+Presă de umeri la aparat|Machine shoulder press|Vállnyomó gép
+Dead bug|Dead bug|Dead bug
+Plank lateral pe genunchi sau complet|Side plank, knees or full|Oldalsó plank térden vagy teljesen
+Pallof press la cablu|Cable Pallof press|Pallof-nyomás csigán
+Ridicări pe vârfuri cu sprijin|Supported calf raises|Lábujjhegyre állás támaszkodva
+Ridicări pe vârfuri pe un picior|Single-leg calf raises|Lábujjhegyre állás egy lábon
+Gambe la aparat|Calf raise machine|Vádligép
+Contracții scurte și relaxare completă|Short squeezes, full release|Rövid összehúzások, teljes ellazítás
+Contracții ținute 6–8 s, apoi relaxare|6–8 s holds, then relax|6–8 mp megtartás, majd lazítás
+Integrat în respirație la ridicări|Coordinated with breathing while lifting|Légzéssel összehangolva emelés közben
+Stat într-un picior lângă perete|One-leg stand by a wall|Egy lábon állás fal mellett
+Mers călcâi–vârf|Heel-to-toe walk|Sarok–lábujj járás
+Pas pe step cu control|Controlled step-up|Kontrollált fellépés
+Lovire fermă a solului cu călcâiul|Firm heel drops|Határozott sarokdobbantás
+Sărituri mici pe loc|Small hops in place|Kis szökdelések helyben
+Sărituri de pe step mic|Small step jumps|Leugrás alacsony zsámolyról
+Extensia genunchiului din șezut|Seated knee extension|Térdnyújtás ülve
+Strângerea fesierilor din șezut|Seated glute squeeze|Farizom-megfeszítés ülve
+Împins cu banda din șezut|Seated band press|Nyomás gumiszalaggal ülve
+Ramat cu banda din șezut|Seated band row|Evezés gumiszalaggal ülve
+Ridicări laterale din șezut|Seated lateral raises|Oldalemelés ülve
+Marș din șezut, trunchi drept|Seated march, trunk upright|Menetelés ülve, egyenes törzzsel
+Ridicări de călcâie din șezut|Seated heel raises|Sarokemelés ülve
+Contracții de planșeu pelvin din șezut|Seated pelvic floor squeezes|Medencefenék-torna ülve
+Transfer de greutate din șezut|Seated weight shifts|Súlyáthelyezés ülve
+Bătăi ferme din călcâie, din șezut|Seated heel taps|Sarokdobogás ülve
+Genunchii urmează direcția vârfurilor.|Knees track over the toes.|A térd a lábujjak irányát követi.
+Mișcarea pornește din șold, spatele neutru.|Move from the hips, back neutral.|A mozgás csípőből indul, semleges háttal.
+Coatele la aproximativ 45° față de trunchi.|Elbows about 45° from the body.|A könyök kb. 45°-ban a törzshöz.
+Trage cu coatele, umerii departe de urechi.|Pull with the elbows, shoulders away from ears.|Könyökkel húzz, a váll maradjon lent.
+Fără durere; oprește-te unde e confortabil.|No pain; stop where it is comfortable.|Fájdalom nélkül; csak a kényelmes tartományig.
+Respiră; nu ține aerul.|Breathe; do not hold your breath.|Lélegezz, ne tartsd vissza.
+Coborâre lentă.|Lower slowly.|Lassan engedd le.
+Util femeilor și bărbaților; relaxarea contează la fel.|Useful for women and men; relaxing matters too.|Nőknek és férfiaknak is hasznos; a lazítás is fontos.
+Ține un sprijin la îndemână.|Keep a support within reach.|Legyen kéznél támasz.
+Numai fără fracturi, osteoporoză severă, incontinență sau dureri; cere aviz.|Only without fractures, severe osteoporosis, incontinence or pain; get medical clearance.|Csak törés, súlyos csontritkulás, inkontinencia és fájdalom nélkül; kérj orvosi engedélyt.
+Greșeală frecventă: genunchii cad spre interior.|Common mistake: knees cave inward.|Gyakori hiba: a térdek befelé dőlnek.
+Greșeală frecventă: se arcuiește spatele în loc să lucreze șoldul.|Common mistake: arching the back instead of using the hips.|Gyakori hiba: a derék homorít a csípő helyett.
+Greșeală frecventă: coatele larg deschise și șoldul lăsat.|Common mistake: flared elbows and sagging hips.|Gyakori hiba: széttárt könyök és belógó csípő.
+Greșeală frecventă: umerii ridicați spre urechi.|Common mistake: shrugging the shoulders.|Gyakori hiba: felhúzott váll.
+Greșeală frecventă: balans din spate.|Common mistake: swinging from the back.|Gyakori hiba: lendítés háttal.
+Greșeală frecventă: ții respirația.|Common mistake: holding your breath.|Gyakori hiba: visszatartott légzés.
+Greșeală frecventă: săltat scurt și rapid.|Common mistake: short, fast bouncing.|Gyakori hiba: rövid, gyors rugózás.
+Greșeală frecventă: se împinge în jos sau nu se mai relaxează.|Common mistake: bearing down or never relaxing.|Gyakori hiba: lefelé préselés vagy a lazítás elmaradása.
+Greșeală frecventă: privirea în podea, fără sprijin aproape.|Common mistake: looking down, no support nearby.|Gyakori hiba: lefelé nézés, támasz nélkül.
+Greșeală frecventă: aterizare pe genunchi întinși.|Common mistake: landing with straight knees.|Gyakori hiba: nyújtott térdre érkezés.
+Oprește-te și cere ajutor|Stop and get help|Állj meg és kérj segítséget
+(112) la durere în piept, leșin, lipsă de aer neobișnuită sau slăbiciune bruscă pe o parte.|(112) for chest pain, fainting, unusual breathlessness or sudden weakness on one side.|(112) mellkasi fájdalom, ájulás, szokatlan légszomj vagy hirtelen féloldali gyengeség esetén.
+Cere aviz medical înainte dacă ai boală de inimă, tensiune necontrolată, osteoporoză, operație recentă sau sarcină. Sângerare după menopauză: mergi la medic.|Get medical clearance first if you have heart disease, uncontrolled blood pressure, osteoporosis, recent surgery or are pregnant. Bleeding after menopause: see a doctor.|Kérj előbb orvosi engedélyt szívbetegség, kezeletlen magas vérnyomás, csontritkulás, friss műtét vagy terhesség esetén. Menopauza utáni vérzés: fordulj orvoshoz.
+Durere ascuțită sau articulară care persistă: oprește exercițiul.|Sharp or persistent joint pain: stop the exercise.|Éles vagy tartós ízületi fájdalom: hagyd abba a gyakorlatot.
+Durere ascuțită, amețeală sau durere în piept: oprește-te. La urgențe, 112.|Sharp pain, dizziness or chest pain: stop. Emergencies: 112.|Éles fájdalom, szédülés vagy mellkasi fájdalom: állj meg. Vészhelyzetben 112.`.split("\n").forEach(l=>{const[r,e,h]=l.split("|");TR.en[r]=e;TR.hu[r]=h});
+let lang=store.get("forta_l","ro");if(!["ro","en","hu"].includes(lang))lang="ro";
+const orig=new WeakMap();
+function translate(){const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;const o=orig.get(n),base=o&&o.out==n.data?o.ro:n.data;const D=TR[lang]||{};let next=base;if(D[base.trim()])next=base.replace(base.trim(),D[base.trim()]);else Object.keys(D).filter(k=>k.length>9).sort((a,b)=>b.length-a.length).forEach(k=>{if(next.includes(k))next=next.split(k).join(D[k])});if(next!=n.data){orig.set(n,{ro:base,out:next});n.data=next}}}
+document.querySelectorAll("option").forEach(o=>o.value=o.value);
+document.querySelector("h1").insertAdjacentHTML("afterend",'<div><label style="display:inline">Limba / Language / Nyelv <select id="lng" style="width:auto"><option value="ro">română</option><option value="en">English (parțial)</option><option value="hu">magyar (részleges)</option></select></label></div>');
+$("#lng").value=lang;$("#lng").onchange=()=>{lang=$("#lng").value;store.set("forta_l",lang);translate()};
+new MutationObserver(translate).observe(document.body,{childList:true,subtree:true});translate();
+
+const WHY=`<details><summary>De ce așa?</summary><p><b>Ghid (ACSM 2026):</b> toate grupele mari de cel puțin două ori pe săptămână; consecvența contează cel mai mult.</p><p><b>Ghid (OMS):</b> 150–300 de minute de mișcare moderată pe săptămână, pe lângă forță.</p><p><b>Studiu:</b> două ședințe de forță pe săptămână au crescut forța în perimenopauză (UNSW, 12 săptămâni).</p><p><b>Regula aplicației, nevalidată clinic:</b> ajustările după somn, energie, durere și pauze, progresia propusă și planul de 12 săptămâni.</p></details>`;
+/* mod simplu / complet */
+const ADV=["map","tst","more","comb","horm","ex"];
+function mode(simple){document.body.classList.toggle("simple",simple);store.set("forta_s",simple);$("#mode").textContent=simple?"Arată modul complet":"Treci la modul simplu"}
+document.querySelectorAll("nav button").forEach(b=>ADV.includes(b.dataset.i)&&b.classList.add("adv"));
+[$("#pair"),$("#life")].forEach(x=>x.closest(".card").classList.add("adv"));[$("#doc"),$("#jx"),$("#pat")].forEach(x=>x.classList.add("adv"));
+$("main").insertAdjacentHTML("beforeend",'<p><button id="mode"></button> <button id="redo">Reia întrebările de început</button></p>');
+$("#mode").onclick=()=>{mode(!document.body.classList.contains("simple"));show("azi");home()};
+/* ecranul Azi */
+const gapDays=()=>J.length?Math.floor((new Date(iso())-new Date(J.reduce((m,r)=>r.d>m?r.d:m,"0")))/DAY):0;
+function summary(){const recent=J.filter(r=>new Date(iso())-new Date(r.d)<7*DAY),days=new Set(recent.map(r=>r.d)).size,want=+$("#days").value;
+if(!J.length)return"Prima ta săptămână începe azi.";
+const c={};recent.forEach(r=>{const g=groupOf(r.e);if(g)c[g]=(c[g]||0)+r.s});const low=["genunchi","sold","piept","spate","core"].sort((a,b)=>(c[a]||0)-(c[b]||0))[0];
+return`În ultimele 7 zile: ${days} din ${want} ședințe. Cel mai puțin ai lucrat: ${G[low][0].toLowerCase()}.`}
+const pick={tsl:["Somnul",["bun","slab"]],ten:["Energia",["bun","slab"]],tpa:["Mă doare",["nicăieri","genunchi","spate lombar","umăr"]]};
+function home(){const g=gapDays();$("#azi").innerHTML=`<div class="card">${g>14?"<b>Bine ai revenit.</b> Azi facem o ședință scurtă și mai ușoară.":summary()}</div><div class="card">${Object.entries(pick).map(([id,[n,o]])=>`<p>${n}: ${o.map(x=>`<button data-q="${id}" data-v="${x}" class="${$("#"+id).value==x?"on":""}">${x}</button>`).join(" ")}</p>`).join("")}</div><button class="big1" id="now">Începe</button><p><small>Durere ascuțită, amețeală sau durere în piept: oprește-te. La urgențe, 112.</small></p>`}
+$("#azi").onclick=e=>{const d=e.target.dataset;if(d.q){$("#"+d.q).value=d.v;return home()}if(e.target.id!="now")return;
+const back=gapDays()>14,t=today();if(back){t.short=true;t.energy="slab"}PLAN=build(vals(),t);
+if(!PLAN){draw();return show("plan")}if(back)PLAN.notes.unshift("Revenire: ședință scurtă și mai ușoară.");draw();
+const i=new Set(J.map(r=>r.d).filter(d=>d!=iso())).size%PLAN.days.length;if(PLAN.days[i].items.length)start(i);else show("plan")};
+/* întrebările de început */
+const ASK=["sex","age","st","lvl","days","goal","loc","lim"];let q=0;
+function ask(){while(ASK[q]=="st"&&$("#sex").value!="femeie")q++;if(q>=ASK.length){$("#ob").hidden=true;store.set("forta_on",1);store.set("forta_p",vals());plan();show("azi");home();return}
+const[id,n,o]=F.find(f=>f[0]==ASK[q]);$("#ob").hidden=false;$("#ob").innerHTML=`<div class="card" style="max-width:480px;margin:auto"><small>Întrebarea ${q+1} din ${ASK.length}</small><h3>${n}</h3>${o.map(x=>`<button class="opt" data-v="${x}">${x}</button>`).join("")}<button data-skip="1">Sari peste toate</button></div>`}
+$("#ob").onclick=e=>{const d=e.target.dataset;if(d.skip){$("#ob").hidden=true;store.set("forta_on",1);return}if(d.v==null)return;$("#"+ASK[q]).value=d.v;q++;ask()};
+$("#redo").onclick=()=>{q=0;ask()};
+mode(store.get("forta_s",true)!==false);$("nav").addEventListener("click",home);home();show("azi");
+if(!store.get("forta_on",0)&&!store.get("forta_p",null))ask();
+if("serviceWorker" in navigator&&location.protocol=="https:"&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(window.requestAnimationFrame)requestAnimationFrame(tick);
+</script></body></html>
